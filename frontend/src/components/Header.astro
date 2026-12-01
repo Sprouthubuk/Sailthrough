@@ -3,13 +3,13 @@ import { nav, site } from '../data/site';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
-<div class="topbar">
+<div class="topbar" transition:persist="topbar">
   <div class="wrap">
     <span>Weekday, early morning, evening and weekend lessons · Hampshire, Dorset &amp; the New Forest</span>
     <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
   </div>
 </div>
-<header class="site-header">
+<header class="site-header" transition:persist="header">
   <div class="wrap">
     <a class="logo" href="/"><img src="/images/sail-through-logo.png" alt="Sail Through Driving School" width="600" height="246" /></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -20,9 +20,23 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   </div>
 </header>
 <script>
+  const markCurrent = () => {
+    const path = window.location.pathname;
+    document.querySelectorAll<HTMLAnchorElement>('.site-nav a').forEach((link) => {
+      const href = link.getAttribute('href') ?? '/';
+      const current = href === '/' ? path === '/' : path.startsWith(href);
+      if (current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
   document.addEventListener('astro:page-load', () => {
     const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
     const menu = document.getElementById('site-nav');
+    markCurrent();
+    // Close the phone menu after choosing a page.
+    menu?.classList.remove('open');
+    toggle?.setAttribute('aria-expanded', 'false');
     if (!toggle || !menu || toggle.dataset.ready) return;
     toggle.dataset.ready = 'true';
     toggle.addEventListener('click', () => {

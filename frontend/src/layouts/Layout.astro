@@ -35,7 +35,7 @@ const hide = noindex || process.env.SITE_NOINDEX === 'true';
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
-    <main id="main" transition:animate="fade"><slot /></main>
+    <main id="main"><slot /></main>
     <Footer />
     <script>
       import { initMotion } from '../scripts/motion';

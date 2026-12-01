@@ -6,5 +6,7 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://www.sailthroughdriving.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Fetch a page as soon as its link is hovered or touched, so clicks feel instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [sitemap({ filter: (page) => !page.includes('/thank-you/') })],
 });

@@ -12,7 +12,7 @@ function settle(el: HTMLElement) {
     el.removeEventListener('transitionend', done);
   };
   el.addEventListener('transitionend', done);
-  window.setTimeout(done, 1600);
+  window.setTimeout(done, 1000);
 }
 
 export function initMotion() {
@@ -45,7 +45,7 @@ export function initMotion() {
     const isRow = kids.length >= 2 && getComputedStyle(el).display === 'flex' && !el.matches('form, ul, nav');
     if (isRow) {
       kids.filter((kid) => !kid.matches('script, style')).forEach((kid, i) => {
-        kid.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`);
+        kid.style.setProperty('--d', `${Math.min(i, 5) * 50}ms`);
         targets.push(kid);
       });
     } else {
@@ -53,9 +53,16 @@ export function initMotion() {
     }
   });
 
+  // Anything already on screen when the page opens is shown straight away.
+  // Only content further down the page animates in as it is scrolled to.
+  const fold = window.innerHeight * 0.95;
   targets.forEach((el) => {
     if (el.dataset.revealed) return;
     el.dataset.revealed = 'true';
+    if (el.getBoundingClientRect().top < fold) {
+      el.style.removeProperty('--d');
+      return;
+    }
     el.classList.add('reveal');
     observer?.observe(el);
   });

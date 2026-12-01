@@ -7,7 +7,7 @@
 
 :root { --teal:#016356; --teal-dark:#0B3B34; --ink:#14231F; --muted:#4D5B57; --red:#C6271E; --gold:#FFD05A; --line:#E4E8E3; }
 *,*::before,*::after { box-sizing:border-box; }
-html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+html { -webkit-text-size-adjust:100%; }
 body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--ink); background:#FBFAF6; line-height:1.5; }
 a { color:var(--teal); } a:hover { color:var(--teal-dark); }
 h1,h2,h3 { font-family:Outfit,system-ui,sans-serif; margin:0; }
@@ -74,7 +74,7 @@ img { max-width:100%; }
 :root { --ease:cubic-bezier(.2,.7,.2,1); }
 
 /* Scroll reveal. Content is only hidden when JavaScript is running. */
-html.js .reveal { opacity:0; transform:translateY(26px); transition:opacity .75s var(--ease), transform .75s var(--ease); transition-delay:var(--d,0ms); will-change:opacity,transform; }
+html.js .reveal { opacity:0; transform:translateY(16px); transition:opacity .45s var(--ease), transform .45s var(--ease); transition-delay:var(--d,0ms); will-change:opacity,transform; }
 html.js .reveal.in { opacity:1; transform:none; }
 
 /* Header reacts to scrolling */
@@ -137,7 +137,8 @@ main a[style*="font-weight:600"]:not([style*="background"]):not([style*="border:
 }
 
 /* Page transitions */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration:.28s; }
+/* Page changes: a very short cross-fade so navigation feels immediate */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.12s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
