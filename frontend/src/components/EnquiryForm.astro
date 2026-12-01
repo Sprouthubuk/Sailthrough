@@ -27,7 +27,8 @@ const { id, variant, title, intro } = Astro.props;
   <p class="status" role="status" hidden></p>
 </form>
 <script>
-  document.querySelectorAll<HTMLFormElement>('form[data-enquiry]').forEach((form) => {
+  const bindForms = () => document.querySelectorAll<HTMLFormElement>('form[data-enquiry]:not([data-bound])').forEach((form) => {
+    form.dataset.bound = 'true';
     const area = form.querySelector<HTMLSelectElement>('select[name="area"]');
     const other = form.querySelector<HTMLElement>('[data-other]');
     const status = form.querySelector<HTMLElement>('.status');
@@ -73,4 +74,5 @@ const { id, variant, title, intro } = Astro.props;
       }
     });
   });
+  document.addEventListener('astro:page-load', bindForms);
 </script>

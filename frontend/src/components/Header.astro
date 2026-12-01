@@ -20,10 +20,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   </div>
 </header>
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const menu = document.getElementById('site-nav');
-  toggle?.addEventListener('click', () => {
-    const open = menu?.classList.toggle('open') ?? false;
-    toggle.setAttribute('aria-expanded', String(open));
+  document.addEventListener('astro:page-load', () => {
+    const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+    const menu = document.getElementById('site-nav');
+    if (!toggle || !menu || toggle.dataset.ready) return;
+    toggle.dataset.ready = 'true';
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
   });
 </script>

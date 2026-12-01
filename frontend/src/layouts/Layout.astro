@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
 interface Props { title: string; description: string; schema?: object; noindex?: boolean }
 const { title, description, schema, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -27,12 +28,18 @@ const hide = noindex || process.env.SITE_NOINDEX === 'true';
     <meta name="theme-color" content="#016356" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <ClientRouter />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main" transition:animate="fade"><slot /></main>
     <Footer />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      document.addEventListener('astro:page-load', initMotion);
+    </script>
   </body>
 </html>
