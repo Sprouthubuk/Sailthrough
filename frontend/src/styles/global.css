@@ -236,3 +236,12 @@ main a[style*="font-weight:600"]:not([style*="background"]):not([style*="border:
   main img[style*="object-fit"]:hover { transform:none; box-shadow:none; }
   .btn-red:hover, .enquiry button:hover, main a[style*="border-radius:10px"]:hover { transform:none; }
 }
+
+/* Hamburger icon that turns into a close cross */
+.menu-toggle { width:48px; height:48px; padding:0; justify-content:center; border:0; border-radius:10px; }
+.menu-toggle:hover { background:#F1F5EF; }
+.menu-toggle .bars { display:flex; flex-direction:column; gap:6px; width:26px; }
+.menu-toggle .bars span { display:block; height:2.5px; border-radius:2px; background:var(--ink); transition:transform .3s var(--ease), opacity .2s; transform-origin:center; }
+.menu-toggle[aria-expanded="true"] .bars span:nth-child(1) { transform:translateY(8.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .bars span:nth-child(2) { opacity:0; }
+.menu-toggle[aria-expanded="true"] .bars span:nth-child(3) { transform:translateY(-8.5px) rotate(-45deg); }

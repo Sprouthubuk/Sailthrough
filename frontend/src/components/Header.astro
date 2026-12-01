@@ -12,7 +12,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 <header class="site-header" transition:persist="header">
   <div class="wrap">
     <a class="logo" href="/"><img src="/images/sail-through-logo.png" alt="Sail Through Driving School" width="600" height="246" /></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
@@ -37,11 +37,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     // Close the phone menu after choosing a page.
     menu?.classList.remove('open');
     toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Menu');
     if (!toggle || !menu || toggle.dataset.ready) return;
     toggle.dataset.ready = 'true';
     toggle.addEventListener('click', () => {
       const open = menu.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     });
   });
 </script>
