@@ -145,3 +145,94 @@ main a[style*="font-weight:600"]:not([style*="background"]):not([style*="border:
   html.js .reveal { opacity:1; transform:none; transition:none; }
   *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+/* ---------- Responsive ---------- */
+.mobile-bar { display:none; }
+.towns { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.towns > * { flex:none !important; }
+
+/* Extra-wide screens: let the layout breathe a little more */
+@media (min-width: 1600px) { .wrap { max-width:1280px; } }
+
+/* Laptops and tablets */
+@media (max-width: 1100px) {
+  main h1 { font-size:clamp(34px,5.4vw,50px) !important; }
+  main h2 { font-size:clamp(26px,3.8vw,38px) !important; }
+  main img[style*="height:640px"], main img[style*="height:620px"], main img[style*="height:560px"], main img[style*="height:520px"] { height:420px !important; }
+}
+@media (max-width: 900px) {
+  .enquiry.hero, .enquiry.page { max-width:none; }
+  main section > .wrap { padding-top:64px !important; padding-bottom:64px !important; gap:36px !important; }
+  .hide-m { display:none !important; }
+  main [style*="padding:40px"], main [style*="padding:36px"] { padding:28px !important; }
+}
+
+/* Phones */
+@media (max-width: 700px) {
+  /* Room for the fixed contact bar, kept inside the dark footer so no pale strip shows */
+  footer { padding-bottom:calc(60px + env(safe-area-inset-bottom)); }
+  .topbar { display:none; }
+  .site-header .wrap { padding-top:8px; padding-bottom:8px; }
+  .site-header .logo img { height:52px; }
+  .wrap { padding-left:20px; padding-right:20px; }
+
+  main h1 { font-size:34px !important; line-height:1.12 !important; }
+  main h2 { font-size:26px !important; line-height:1.2 !important; }
+  main h3 { font-size:19px !important; }
+  main p[style*="font-size:30px"] { font-size:22px !important; padding-top:18px !important; }
+  main p[style*="font-size:25px"], main p[style*="font-size:26px"] { font-size:19px !important; }
+  main p[style*="font-size:19px"], main p[style*="font-size:18px"] { font-size:17px !important; }
+  main section > .wrap { padding-top:48px !important; padding-bottom:48px !important; gap:28px !important; }
+  main img[style*="object-fit"] { height:230px !important; }
+  main [style*="padding:40px"], main [style*="padding:36px"], main [style*="padding:32px"], main [style*="padding:28px"] { padding:22px !important; }
+  main [style*="gap:48px"] { gap:28px !important; }
+
+  /* Buttons fill the width so they are easy to hit */
+  .btn-row { flex-direction:column; align-items:stretch !important; gap:10px !important; }
+  .btn-row > a { text-align:center; padding-top:15px !important; padding-bottom:15px !important; }
+  main a[style*="align-self:flex-start"][style*="background:#C6271E"], main a[style*="align-self:center"][style*="background:#C6271E"] { align-self:stretch !important; text-align:center; }
+
+  /* Trust points become a tidy two-column list */
+  .trust { display:grid !important; grid-template-columns:1fr 1fr; gap:12px 14px !important; justify-content:start !important; font-size:14px !important; padding-top:22px !important; padding-bottom:22px !important; }
+  .trust > span { align-items:flex-start !important; line-height:1.35; }
+  .trust > span svg { flex:none; margin-top:2px; }
+  .trust > span:nth-child(5) { grid-column:1 / -1; }
+
+  /* Towns: two compact columns in place of a long single file */
+  .towns { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px !important; }
+  .towns .town-thumb { height:56px; }
+  .towns p { font-size:16px !important; padding:12px 14px !important; }
+
+  /* Dictionary rows stack */
+  .defrow { flex-direction:column; gap:4px !important; }
+  .defrow > span:first-child { flex:none !important; }
+
+  /* Comfortable tap targets for text links */
+  footer a { display:inline-block; padding:9px 0; }
+  footer div[style*="gap:10px"] { gap:0 !important; }
+  main div > a[style*="font-weight:600"]:not([style*="background"]):not([style*="border:"]):not([style*="padding"]) { display:inline-block; padding:10px 0; }
+  main a[style*="padding:15px 8px"] { padding:12px 0 !important; }
+
+  /* Fixed contact bar */
+  .mobile-bar { display:grid; grid-template-columns:1fr 1fr 1.25fr; position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(4,38,33,.10); padding-bottom:env(safe-area-inset-bottom); }
+  .mobile-bar a { display:flex; align-items:center; justify-content:center; gap:8px; min-height:60px; font-weight:600; font-size:15px; color:var(--teal-dark); text-decoration:none; border-right:1px solid var(--line); }
+  .mobile-bar a.primary { background:var(--red); color:#fff; border-right:0; }
+}
+@media (max-width: 360px) {
+  .mobile-bar a { font-size:14px; gap:6px; }
+  .trust { grid-template-columns:1fr; } .trust > span:nth-child(5) { grid-column:auto; }
+}
+
+/* Short landscape phones: don't let fixed bars eat the screen */
+@media (max-height: 480px) and (orientation: landscape) {
+  .site-header { position:static; }
+  .mobile-bar a { min-height:46px; }
+  footer { padding-bottom:calc(46px + env(safe-area-inset-bottom)); }
+}
+
+/* Touch screens: no hover lift left "stuck" after a tap */
+@media (hover: none) {
+  main [style*="border:1px solid #DDE3DE"]:hover, main [style*="border:1px solid #E4E8E3"]:hover { transform:none; box-shadow:none; }
+  main img[style*="object-fit"]:hover { transform:none; box-shadow:none; }
+  .btn-red:hover, .enquiry button:hover, main a[style*="border-radius:10px"]:hover { transform:none; }
+}
