@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+<Layout title="Privacy Notice | Sail Through Driving School" description="How Sail Through Driving School collects, uses and looks after your personal information.">
+<section style="background:#016356;color:#fff">
+<div class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:16px">
+<h1 style="font-size:50px;line-height:1.1;font-weight:700">Privacy notice</h1>
+<p style="font-size:19px;line-height:1.55;color:#E3F0EC;max-width:620px">How we collect, use and look after your personal information.</p>
+</div>
+</section>
+<section><div class="wrap prose" style="padding-top:56px;padding-bottom:96px;margin-left:auto;margin-right:auto">
+<p>Sail Through Driving School is based in Lymington, Hampshire. This notice explains what we do with the personal information you give us through this website.</p>
+<h2>What we collect</h2>
+<p>When you send an enquiry we collect your name, email address, phone number (if you give it), the area you live in and your message.</p>
+<h2>Why we collect it</h2>
+<p>We use this information only to reply to your enquiry and to arrange driving lessons with you. We rely on our legitimate interest in responding to people who contact us, and on taking steps at your request before entering into a contract.</p>
+<h2>Who we share it with</h2>
+<p>We do not sell your information or use it for marketing by anyone else. It is stored by the companies that host this website and provide our email, who process it on our behalf.</p>
+<h2>How long we keep it</h2>
+<p>If you become a pupil, we keep your details for as long as you are learning with us and for a reasonable period afterwards for our records. If you do not go on to book lessons, we delete your enquiry within 12 months.</p>
+<h2>Your rights</h2>
+<p>You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. To do so, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+<p>If you are unhappy with how we have handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+<h2>Cookies</h2>
+<p>This website does not use advertising or tracking cookies.</p>
+</div></section>
+</Layout>

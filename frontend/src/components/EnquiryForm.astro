@@ -1,0 +1,76 @@
+---
+import { areas } from '../data/site';
+interface Props { id: string; variant: 'hero' | 'page'; title: string; intro: string }
+const { id, variant, title, intro } = Astro.props;
+---
+<form class={`enquiry ${variant}`} id="enquire" action="/api/enquiries" method="post" data-enquiry novalidate>
+  <div>
+    <h2 style="font-size:26px;font-weight:700">{title}</h2>
+    <p style="font-size:15px;color:#4D5B57;margin-top:6px;line-height:1.5">{intro}</p>
+  </div>
+  <div><label class="lbl" for={`${id}-name`}>Name</label><input class="fld" id={`${id}-name`} name="name" type="text" autocomplete="name" required /></div>
+  <div class="row">
+    <div><label class="lbl" for={`${id}-email`}>Email</label><input class="fld" id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
+    <div><label class="lbl" for={`${id}-phone`}>Phone</label><input class="fld" id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" /></div>
+  </div>
+  <div>
+    <label class="lbl" for={`${id}-area`}>Area</label>
+    <select class="fld" id={`${id}-area`} name="area" required>
+      {areas.map((a) => <option value={a}>{a}</option>)}
+      <option value="Other">Other (please tell us)</option>
+    </select>
+  </div>
+  <div data-other hidden><label class="lbl" for={`${id}-other`}>Your town or village</label><input class="fld" id={`${id}-other`} name="area_other" type="text" /></div>
+  <div><label class="lbl" for={`${id}-msg`}>Message</label><textarea class="fld" id={`${id}-msg`} name="message" rows="3"></textarea></div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <button type="submit">Send enquiry</button>
+  <p class="status" role="status" hidden></p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-enquiry]').forEach((form) => {
+    const area = form.querySelector<HTMLSelectElement>('select[name="area"]');
+    const other = form.querySelector<HTMLElement>('[data-other]');
+    const status = form.querySelector<HTMLElement>('.status');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    area?.addEventListener('change', () => { if (other) other.hidden = area.value !== 'Other'; });
+
+    const show = (text: string, ok: boolean) => {
+      if (!status) return;
+      status.textContent = text; status.hidden = false;
+      status.className = `status ${ok ? 'ok' : 'err'}`;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      form.querySelectorAll('.field-error').forEach((el) => el.remove());
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      data.set('source', window.location.pathname);
+      if (button) button.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        if (res.status === 201) {
+          form.reset(); if (other) other.hidden = true;
+          show("Thank you. Your enquiry has been sent and we'll be in touch soon.", true);
+        } else if (res.status === 422) {
+          const body = await res.json();
+          Object.entries(body.errors ?? {}).forEach(([name, messages]) => {
+            const field = form.querySelector(`[name="${name}"]`);
+            const note = document.createElement('p');
+            note.className = 'field-error'; note.textContent = (messages as string[])[0];
+            field?.insertAdjacentElement('afterend', note);
+          });
+          show('Please check the highlighted details and try again.', false);
+        } else if (res.status === 429) {
+          show('Too many attempts. Please wait a minute and try again, or call us.', false);
+        } else {
+          show('Sorry, something went wrong. Please call or WhatsApp us instead.', false);
+        }
+      } catch {
+        show('Sorry, we could not send your enquiry. Please check your connection, or call us.', false);
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>
