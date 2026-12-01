@@ -245,3 +245,7 @@ main a[style*="font-weight:600"]:not([style*="background"]):not([style*="border:
 .menu-toggle[aria-expanded="true"] .bars span:nth-child(1) { transform:translateY(8.5px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] .bars span:nth-child(2) { opacity:0; }
 .menu-toggle[aria-expanded="true"] .bars span:nth-child(3) { transform:translateY(-8.5px) rotate(-45deg); }
+
+/* In-page links land below the fixed header, not underneath it */
+[id] { scroll-margin-top:120px; }
+@media (max-width: 900px) { [id] { scroll-margin-top:84px; } }

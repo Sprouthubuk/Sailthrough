@@ -3,12 +3,12 @@ import { nav, site } from '../data/site';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
-<div class="topbar" transition:persist="topbar">
+<aside class="topbar" aria-label="Lesson times and phone number" transition:persist="topbar">
   <div class="wrap">
     <span>Weekday, early morning, evening and weekend lessons · Hampshire, Dorset &amp; the New Forest</span>
     <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
   </div>
-</div>
+</aside>
 <header class="site-header" transition:persist="header">
   <div class="wrap">
     <a class="logo" href="/"><img src="/images/sail-through-logo.png" alt="Sail Through Driving School" width="600" height="246" /></a>
