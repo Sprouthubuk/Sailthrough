@@ -8,5 +8,5 @@ export default defineConfig({
   build: { format: 'directory' },
   // Fetch a page as soon as its link is hovered or touched, so clicks feel instant.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you/') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you/'), lastmod: new Date(), changefreq: 'monthly' })],
 });

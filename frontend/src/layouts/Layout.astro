@@ -4,12 +4,48 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import { ClientRouter } from 'astro:transitions';
-interface Props { title: string; description: string; schema?: object; noindex?: boolean }
-const { title, description, schema, noindex = false } = Astro.props;
+import { site, areas } from '../data/site';
+interface Props { title: string; description: string; schema?: Record<string, unknown>; service?: string; noindex?: boolean }
+const { title, description, schema, service, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL('/images/driving-lesson.webp', Astro.site).href;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const image = abs('/images/og-sail-through.jpg');
 // Set SITE_NOINDEX=true on a staging server so search engines ignore it.
 const hide = noindex || process.env.SITE_NOINDEX === 'true';
+
+// Structured data: the business, the site, this page and its breadcrumb trail.
+const business = abs('/#business');
+const served = [...areas, 'New Forest'].map((name) => ({ '@type': 'Place', name }));
+const lessonTypes = [
+  ['Beginner driving lessons', '/driving-lessons/new-drivers/'],
+  ['Driving lessons for part-trained learners', '/driving-lessons/some-experience/'],
+  ['Driving lessons for nervous and anxious drivers', '/driving-lessons/anxious-drivers/'],
+  ['Advanced and motorway driving lessons', '/driving-lessons/advanced/'],
+  ['Refresher driving lessons', '/driving-lessons/refresher/'],
+];
+const crumbNames: Record<string, string> = {
+  about: 'About', areas: 'Areas', reviews: 'Reviews', faq: 'FAQ', contact: 'Contact', privacy: 'Privacy notice',
+  'driving-lessons': 'Driving lessons', 'new-drivers': 'New drivers', 'some-experience': 'Some experience',
+  'anxious-drivers': 'Anxious drivers', advanced: 'Advanced', refresher: 'Refresher',
+};
+const parts = Astro.url.pathname.split('/').filter(Boolean);
+const crumbs = [{ name: 'Home', path: '/' }, ...parts.map((p, i) => ({ name: crumbNames[p] ?? p, path: '/' + parts.slice(0, i + 1).join('/') + '/' }))];
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'DrivingSchool', '@id': business, name: site.name, url: abs('/'),
+    description: 'Manual driving lessons from a DVSA-approved instructor based in Lymington, covering the New Forest and Hampshire and Dorset from Southampton to Bournemouth.',
+    telephone: '+447725611476', email: site.email, logo: abs('/images/sail-through-logo.png'), image,
+    address: { '@type': 'PostalAddress', addressLocality: 'Lymington', addressRegion: 'Hampshire', addressCountry: 'GB' },
+    areaServed: served, sameAs: [site.instagram, site.facebook],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Driving lessons', itemListElement: lessonTypes.map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: abs(path) } })) },
+  },
+  { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: 'en-GB', publisher: { '@id': business } },
+  { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description, inLanguage: 'en-GB', isPartOf: { '@id': abs('/#website') }, about: { '@id': business } },
+];
+if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })) });
+if (service) graph.push({ '@type': 'Service', name: service, serviceType: 'Driving lessons', url: canonical, description, provider: { '@id': business }, areaServed: served });
+if (schema) { const { ['@context']: _c, ...node } = schema; graph.push(node); }
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -26,12 +62,22 @@ const hide = noindex || process.env.SITE_NOINDEX === 'true';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sail Through Driving School learner car on a country road" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="geo.region" content="GB-HAM" />
+    <meta name="geo.placename" content="Lymington" />
     <meta name="theme-color" content="#016356" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <ClientRouter />
-    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {!noindex && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

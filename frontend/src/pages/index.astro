@@ -1,16 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
-import { site, areas } from '../data/site';
-const schema = {
-  '@context': 'https://schema.org', '@type': 'DrivingSchool', name: site.name, url: Astro.site?.href,
-  telephone: '+447725611476', email: site.email, image: new URL('/images/sail-through-logo.png', Astro.site).href,
-  address: { '@type': 'PostalAddress', addressLocality: 'Lymington', addressRegion: 'Hampshire', addressCountry: 'GB' },
-  areaServed: [...areas, 'New Forest'].map((name) => ({ '@type': 'Place', name })),
-  sameAs: [site.instagram, site.facebook],
-};
 ---
-<Layout title="Driving Lessons in Hampshire & Dorset | Sail Through" description="Manual driving lessons from Southampton to Bournemouth and across the New Forest. Calm, patient coaching from a DVSA-approved instructor based in Lymington." schema={schema}>
+<Layout title="Driving Lessons Lymington & New Forest | Sail Through" description="Manual driving lessons in Lymington, New Milton, Brockenhurst and across the New Forest, from Southampton to Bournemouth. Calm, patient DVSA-approved tuition.">
 <section style="background:#016356;color:#fff">
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px">
 <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px">
