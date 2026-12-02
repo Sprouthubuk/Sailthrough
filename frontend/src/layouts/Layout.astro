@@ -36,7 +36,7 @@ const graph: Record<string, unknown>[] = [
     description: 'Manual driving lessons from a DVSA-approved instructor based in Lymington, covering the New Forest and Hampshire and Dorset from Southampton to Bournemouth.',
     telephone: '+447725611476', email: site.email, logo: abs('/images/sail-through-logo.png'), image,
     address: { '@type': 'PostalAddress', addressLocality: 'Lymington', addressRegion: 'Hampshire', addressCountry: 'GB' },
-    areaServed: served, sameAs: [site.instagram, site.facebook],
+    areaServed: served, ...(site.social.length ? { sameAs: site.social } : {}),
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Driving lessons', itemListElement: lessonTypes.map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: abs(path) } })) },
   },
   { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, inLanguage: 'en-GB', publisher: { '@id': business } },

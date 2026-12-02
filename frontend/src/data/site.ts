@@ -4,8 +4,8 @@ export const site = {
   phoneHref: 'tel:+447725611476',
   whatsapp: 'https://wa.me/447725611476',
   email: 'info@sailthroughdriving.com',
-  instagram: 'https://www.instagram.com/sailthroughdriving',
-  facebook: 'https://www.facebook.com/sailthroughdriving',
+  // Social profile URLs, once confirmed. The addresses carried over from the old site did not exist.
+  social: [] as string[],
 };
 
 export const nav = [
