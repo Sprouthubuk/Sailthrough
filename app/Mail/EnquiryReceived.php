@@ -26,6 +26,6 @@ class EnquiryReceived extends Mailable
 
     public function content(): Content
     {
-        return new Content(text: 'mail.enquiry');
+        return new Content(html: 'mail.enquiry-html', text: 'mail.enquiry');
     }
 }

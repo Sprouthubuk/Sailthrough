@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\EnquiryConfirmation;
 use App\Mail\EnquiryReceived;
 use App\Models\Enquiry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -28,6 +29,7 @@ class EnquiryTest extends TestCase
 
         $this->assertDatabaseHas('enquiries', ['email' => 'sam@example.com', 'area' => 'Lymington']);
         Mail::assertSent(EnquiryReceived::class, fn ($mail) => $mail->hasTo(config('sailthrough.enquiry_to')));
+        Mail::assertSent(EnquiryConfirmation::class, fn ($mail) => $mail->hasTo('sam@example.com'));
     }
 
     public function test_name_email_and_area_are_required(): void
@@ -75,5 +77,19 @@ class EnquiryTest extends TestCase
         $this->postJson('/api/enquiries', $this->valid)->assertCreated();
 
         $this->assertDatabaseCount('enquiries', 1);
+    }
+
+    public function test_both_emails_render_with_branding(): void
+    {
+        $enquiry = Enquiry::create([...$this->valid, 'name' => 'Sam <b>Learner</b>']);
+
+        $toMike = (new EnquiryReceived($enquiry))->render();
+        $this->assertStringContainsString('sail-through-logo.png', $toMike);
+        $this->assertStringContainsString('Sam &lt;b&gt;Learner', $toMike);
+        $this->assertStringNotContainsString('<b>Learner', $toMike);
+
+        $toPupil = (new EnquiryConfirmation($enquiry))->render();
+        $this->assertStringContainsString('sail-through-logo.png', $toPupil);
+        $this->assertStringContainsString('07725 611 476', $toPupil);
     }
 }

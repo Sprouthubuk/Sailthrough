@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\EnquiryConfirmation;
 use App\Mail\EnquiryReceived;
 use App\Models\Enquiry;
 use Illuminate\Http\Request;
@@ -30,11 +31,17 @@ class EnquiryController extends Controller
 
         $enquiry = Enquiry::create($data);
 
+        // The enquiry is saved, so a mail failure must not lose it or show the visitor an error.
         try {
             Mail::to(config('sailthrough.enquiry_to'))->send(new EnquiryReceived($enquiry));
         } catch (\Throwable $e) {
-            // The enquiry is saved, so a mail failure must not lose it or show the visitor an error.
             Log::error('Enquiry email failed', ['enquiry' => $enquiry->id, 'error' => $e->getMessage()]);
+        }
+
+        try {
+            Mail::to($enquiry->email)->send(new EnquiryConfirmation($enquiry));
+        } catch (\Throwable $e) {
+            Log::error('Enquiry confirmation email failed', ['enquiry' => $enquiry->id, 'error' => $e->getMessage()]);
         }
 
         return $this->done($request);
