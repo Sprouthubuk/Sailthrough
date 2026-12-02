@@ -17,7 +17,22 @@ function settle(el: HTMLElement) {
 
 export function initMotion() {
   const header = document.querySelector<HTMLElement>('.site-header');
-  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  let queued = false;
+  // Safety net: anything jumped past (anchor links, fast flicks) is shown rather than left hidden.
+  const sweep = () => {
+    queued = false;
+    document.querySelectorAll<HTMLElement>('.reveal:not(.in)').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('in');
+        settle(el);
+        observer?.unobserve(el);
+      }
+    });
+  };
+  const onScroll = () => {
+    header?.classList.toggle('scrolled', window.scrollY > 8);
+    if (!queued) { queued = true; window.requestAnimationFrame(sweep); }
+  };
   window.removeEventListener('scroll', (window as any).__stScroll);
   (window as any).__stScroll = onScroll;
   window.addEventListener('scroll', onScroll, { passive: true });

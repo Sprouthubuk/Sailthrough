@@ -20,7 +20,7 @@ const bySlug = Object.fromEntries(photos.map((p) => [p.slug, p]));
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const thumb = (slug: string) =>
   bySlug[slug]
-    ? `<img class="town-thumb" loading="lazy" decoding="async" width="900" height="600" src="${bySlug[slug].src}" alt="${esc(bySlug[slug].alt)}">`
+    ? `<img class="town-thumb" loading="lazy" decoding="async" width="720" height="480" src="${bySlug[slug].src}" alt="${esc(bySlug[slug].alt)}">`
     : '<div class="town-thumb" aria-hidden="true"></div>';
 const forest = ['new-forest-ponies-road', 'new-forest-ponies', 'new-forest-road'].map((s) => bySlug[s]).filter(Boolean);
 ---
@@ -33,7 +33,7 @@ const forest = ['new-forest-ponies-road', 'new-forest-ponies', 'new-forest-road'
 <p style="font-size:19px;line-height:1.55;color:#E3F0EC;max-width:560px">From Southampton to Bournemouth and everywhere between, across Hampshire, Dorset and the New Forest.</p>
 <div class="btn-row" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px"><a href="/contact/" style="background:#C6271E;color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:10px;font-size:17px">Get in touch</a><a href="tel:+447725611476" style="color:#fff;font-weight:600;font-size:17px;padding:15px 8px">or call 07725 611 476</a></div>
 </div>
-<div style="flex:1 1 380px;min-width:0"><img loading="eager" fetchpriority="high" decoding="async" src="/images/learner-car-country-road.webp" alt="Learner car with an L plate on a country road" style="width:100%;height:380px;object-fit:cover;border-radius:18px;display:block"></div>
+<div style="flex:1 1 380px;min-width:0"><img width="640" height="426" loading="eager" fetchpriority="high" decoding="async" src="/images/learner-car-country-road.webp" alt="Learner car with an L plate on a country road" style="width:100%;height:380px;object-fit:cover;border-radius:18px;display:block"></div>
 </div>
 </section>
 <section>
@@ -43,7 +43,7 @@ const forest = ['new-forest-ponies-road', 'new-forest-ponies', 'new-forest-road'
 </section>
 <section style="background:#F1F5EF">
 <div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:32px">
-<div><span style="font-size:13px;font-weight:600;letter-spacing:1.5px;color:#016356">ACROSS THE NEW FOREST</span><br><h2 style="font-size:36px;line-height:1.15;font-weight:700;margin-top:8px">Across the New Forest</h2><p style="font-size:18px;color:#4D5B57;margin-top:12px;line-height:1.55;max-width:700px">Learning to drive in the New Forest means getting used to quiet forest lanes, open heathland roads and the ponies, cattle and donkeys that roam freely across them.</p></div>{forest.length > 0 && <div class="forest-photos">{forest.map((p) => <img loading="lazy" decoding="async" width="900" height="600" src={p.src} alt={p.alt} />)}</div>}
+<div><span style="font-size:13px;font-weight:600;letter-spacing:1.5px;color:#016356">ACROSS THE NEW FOREST</span><br><h2 style="font-size:36px;line-height:1.15;font-weight:700;margin-top:8px">Across the New Forest</h2><p style="font-size:18px;color:#4D5B57;margin-top:12px;line-height:1.55;max-width:700px">Learning to drive in the New Forest means getting used to quiet forest lanes, open heathland roads and the ponies, cattle and donkeys that roam freely across them.</p></div>{forest.length > 0 && <div class="forest-photos">{forest.map((p) => <img loading="lazy" decoding="async" width="720" height="480" src={p.src} alt={p.alt} />)}</div>}
 <p style="line-height:1.6;color:#33423E;font-size:17px">Can't see your town? We may still cover it. <a href="/contact/" style="font-weight:600">Get in touch</a> and we'll let you know.</p>
 {photos.length > 0 && <details class="photo-credits"><summary>Photo credits</summary><ul>{photos.map((p) => <li>{p.label}: <a href={p.page} rel="noopener">{p.file.replace(/\.jpg$/i, '').replace(/ - geograph\.org\.uk - \d+$/, '')}</a> by {p.author}, {licenceUrls[p.licence] ? <a href={licenceUrls[p.licence]} rel="noopener license">{p.licence}</a> : p.licence}, via Wikimedia Commons. Cropped and resized.</li>)}</ul></details>}
 </div>

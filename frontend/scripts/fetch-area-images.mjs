@@ -1,5 +1,5 @@
 // Fetches the town photos used on the Areas page from Wikimedia Commons,
-// crops them to 900x600 WebP and keeps a copy in storage/ so later builds reuse them.
+// crops them to 720x480 WebP and keeps a copy in storage/ so later builds reuse them.
 // Never fails the build: a photo that cannot be fetched falls back to the plain tile.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +23,7 @@ try {
   let misses = 0;
   for (const item of list) {
     if (misses >= 2) { console.log('area images: source unreachable, leaving the rest for the next build'); break; }
-    const cached = path.join(cache, `${item.slug}.${ext}`);
+    const cached = path.join(cache, `${item.slug}-720.${ext}`);
     if (!fs.existsSync(cached) || fs.statSync(cached).size < 2000) {
       const url = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(item.file) + '?width=960';
       let done = false;
@@ -33,7 +33,7 @@ try {
           const type = res.headers.get('content-type') || '';
           if (!res.ok || !type.startsWith('image/')) throw new Error(`HTTP ${res.status} ${type}`);
           let buf = Buffer.from(await res.arrayBuffer());
-          if (sharp) buf = await sharp(buf).rotate().resize(900, 600, { fit: 'cover' }).webp({ quality: 74 }).toBuffer();
+          if (sharp) buf = await sharp(buf).rotate().resize(720, 480, { fit: 'cover' }).webp({ quality: 70 }).toBuffer();
           fs.writeFileSync(cached, buf);
           done = true;
           misses = 0;
