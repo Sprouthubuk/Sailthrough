@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "lymington",
+    "label": "Lymington",
+    "file": "Lymington, The Quay and Lymington River - geograph.org.uk - 8052470.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Michael Garlick",
+    "alt": "Boats moored at Lymington Quay on the Lymington River"
+  },
+  {
+    "slug": "new-milton",
+    "label": "New Milton",
+    "file": "Station Road, New Milton.jpg",
+    "licence": "CC0",
+    "author": "Singinglemon",
+    "alt": "Station Road, the main shopping street in New Milton"
+  },
+  {
+    "slug": "bashley",
+    "label": "Bashley",
+    "file": "Bashley Village Stores, 12 July 2025.jpg",
+    "licence": "CC0",
+    "author": "Pasicles",
+    "alt": "Bashley Village Stores beside the road through Bashley"
+  },
+  {
+    "slug": "brockenhurst",
+    "label": "Brockenhurst",
+    "file": "The Foresters Arms, Brockenhurst, Hampshire - geograph.org.uk - 1793899.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Peter Trimming",
+    "alt": "The Foresters Arms in Brockenhurst village"
+  },
+  {
+    "slug": "sway",
+    "label": "Sway",
+    "file": "Sway Tower, Hampshire, England.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "ITookSomePhotos",
+    "alt": "Sway Tower rising above fields near Sway"
+  },
+  {
+    "slug": "bransgore",
+    "label": "Bransgore",
+    "file": "The Crown Inn, Bransgore - geograph.org.uk - 5942092.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "David Martin",
+    "alt": "The Crown Inn at Bransgore"
+  },
+  {
+    "slug": "southampton",
+    "label": "Southampton",
+    "file": "Southampton Bargate from the north west.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Michael Coppins",
+    "alt": "The medieval Bargate in Southampton city centre"
+  },
+  {
+    "slug": "totton",
+    "label": "Totton",
+    "file": "Eling Tide Mill - geograph.org.uk - 5948393.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "David Martin",
+    "alt": "Eling Tide Mill reflected in the water at Totton"
+  },
+  {
+    "slug": "romsey",
+    "label": "Romsey",
+    "file": "Romsey.jpg",
+    "licence": "Public domain",
+    "author": "AlanFord",
+    "alt": "Romsey Market Place"
+  },
+  {
+    "slug": "highcliffe",
+    "label": "Highcliffe",
+    "file": "Highcliffe Castle, Dorset, United Kingdom.jpg",
+    "licence": "CC BY-SA 3.0",
+    "author": "Christopher Nicol",
+    "alt": "Highcliffe Castle and its gardens"
+  },
+  {
+    "slug": "christchurch",
+    "label": "Christchurch",
+    "file": "Christchurch Priory.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Bellminsterboy/JackPeasePhotography",
+    "alt": "Christchurch Priory"
+  },
+  {
+    "slug": "bournemouth",
+    "label": "Bournemouth",
+    "file": "Bournemouth Pier ^ Beach - geograph.org.uk - 3052491.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Paul Gillett",
+    "alt": "Bournemouth beach and pier"
+  },
+  {
+    "slug": "new-forest-ponies-road",
+    "label": "New Forest ponies",
+    "file": "New Forest Ponies - geograph.org.uk - 5817799.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "David Howard",
+    "alt": "New Forest ponies walking along a forest road"
+  },
+  {
+    "slug": "new-forest-ponies",
+    "label": "New Forest at sunrise",
+    "file": "NewForestPonies sunrise.jpg",
+    "licence": "CC BY-SA 4.0",
+    "author": "Joana Kruse",
+    "alt": "New Forest ponies on the heath at sunrise"
+  },
+  {
+    "slug": "new-forest-road",
+    "label": "New Forest road",
+    "file": "Minor road in the New Forest, near Lyndhurst - geograph.org.uk - 8020015.jpg",
+    "licence": "CC BY-SA 2.0",
+    "author": "Malc McDonald",
+    "alt": "A quiet road across New Forest heathland near Lyndhurst"
+  }
+]

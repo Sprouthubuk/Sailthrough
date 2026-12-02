@@ -13,6 +13,8 @@ export SITE_NOINDEX="${SITE_NOINDEX:-$(read_env SITE_NOINDEX)}"
 
 cd frontend
 npm ci --no-audit --no-fund
+# Town photos for the Areas page (fetched once, then reused from storage/).
+node scripts/fetch-area-images.mjs || true
 npm run build
 cd "$ROOT"
 
