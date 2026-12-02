@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Route;
 | This fallback covers servers that hand every request to PHP: it returns
 | the matching static page, or the 404 page.
 */
+// The About page was merged into the home page; keep old links and bookmarks working.
+Route::permanentRedirect('/about', '/');
+
 Route::fallback(function () {
     $path = trim(request()->path(), '/');
 

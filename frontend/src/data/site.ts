@@ -10,7 +10,6 @@ export const site = {
 
 export const nav = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/' },
   { label: 'Lessons', href: '/driving-lessons/' },
   { label: 'Areas', href: '/areas/' },
   { label: 'Reviews', href: '/reviews/' },

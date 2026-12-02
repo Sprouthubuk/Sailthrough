@@ -92,4 +92,9 @@ class EnquiryTest extends TestCase
         $this->assertStringContainsString('sail-through-logo.png', $toPupil);
         $this->assertStringContainsString('07725 611 476', $toPupil);
     }
+
+    public function test_old_about_page_redirects_home(): void
+    {
+        $this->get('/about/')->assertStatus(301)->assertRedirect('/');
+    }
 }
